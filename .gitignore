@@ -1,0 +1,49 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment Variables (NEVER commit secrets)
+.env
+.env.local
+.env.production
+
+# Uploaded files (user content, not source code)
+public/uploads/
+
+# Database files
+*.sql.bak
+*.db
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Logs
+logs/
+*.log
+
+# Build / dist
+dist/
+build/
+
+# Temporary / diagnostic scripts (project-specific clutter)
+add_portfolio.js
+check_hero_bg.js
+diag_socials.js
+fix_admin.js
+migrate_sections.js
+populate_cms.js
+setup_db.js
+setup_socials.js
+update_about.js

@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SnapCentral - Premium Photography Services">
+    <title>SnapCentral Photography</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<style>
+    .marquee-wrapper {
+        overflow: hidden;
+        width: 100%;
+        position: relative;
+    }
+
+    .portfolio-marquee {
+        display: flex;
+        width: max-content;
+        animation: portfolioScroll 70s linear infinite;
+    }
+
+    @keyframes portfolioScroll {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    .portfolio-marquee:hover {
+        animation-play-state: paused;
+    }
+</style>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-accent" href="/" data-aos="fade-right">SNAPCENTRAL</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav" data-aos="fade-left">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/status">Check Status</a></li>
+                    <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
+                        <a class="btn btn-primary px-4" href="/booking">BOOK SESSION <i
+                                class="bi bi-arrow-right ms-2"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section id="hero-section" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content text-center px-4">
+            <h1 class="display-1 fw-bold mb-3" data-cms="hero_title" data-aos="zoom-in" data-aos-duration="1000">Capture
+                Your Best Moments</h1>
+            <p class="lead mb-5" style="color: rgba(255,255,255,0.85);" data-cms="hero_subtitle" data-aos="fade-up" data-aos-delay="200">
+                Timeless aesthetics for your story.</p>
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-3"
+                data-aos="fade-up" data-aos-delay="400">
+                <a href="/booking" class="btn btn-primary rounded-pill px-5 py-3 fs-6">Book Your Session</a>
+                <a href="/gallery" class="btn btn-outline-light rounded-pill px-5 py-3 fs-6">View Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Equipment Arsenal Marquee -->
+    <section class="py-5 border-bottom position-relative"
+        style="background: rgba(9, 9, 11, 0.5); border-color: rgba(255,255,255,0.05) !important;">
+        <div class="container-fluid text-center">
+            <h6 class="text-accent mb-4 text-uppercase fw-bold" data-aos="fade-up"
+                style="letter-spacing: 4px; font-size: 0.75rem;">Gear & Technology We Master</h6>
+
+            <div class="marquee-wrapper mt-4" data-aos="fade-in" data-aos-delay="200">
+                <div class="marquee-content d-flex align-items-center">
+                    <!-- Set 1 -->
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-1"
+                            style="font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: 2px;">SONY</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-1 border border-2 border-secondary rounded-pill px-4 py-1"
+                            style="font-family: 'Georgia', serif; font-style: italic;">Canon</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-2" style="letter-spacing: 6px; text-transform: uppercase;">PROFOTO
+                        </h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bolder fs-1" style="font-family: 'Impact', sans-serif; letter-spacing: 2px;">
+                            RED</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-3" style="font-family: 'Optima', sans-serif; letter-spacing: 4px;">
+                            HASSELBLAD</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-2 border-bottom border-top border-secondary py-1"
+                            style="letter-spacing: 2px;">ARRI</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-1" style="font-family: 'Times New Roman', serif;">徕卡 LEICA</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <div class="d-flex align-items-center border border-2 border-secondary rounded-2 px-3 py-1">
+                            <h4 class="m-0 fw-bolder fs-2" style="font-family: Arial, sans-serif; letter-spacing: 2px;">
+                                DJI</h4>
+                        </div>
+                    </div>
+
+                    <!-- Set 2 (Exact Duplicate for Infinite Loop) -->
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-1"
+                            style="font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: 2px;">SONY</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-1 border border-2 border-secondary rounded-pill px-4 py-1"
+                            style="font-family: 'Georgia', serif; font-style: italic;">Canon</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-2" style="letter-spacing: 6px; text-transform: uppercase;">PROFOTO
+                        </h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bolder fs-1" style="font-family: 'Impact', sans-serif; letter-spacing: 2px;">
+                            RED</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-3" style="font-family: 'Optima', sans-serif; letter-spacing: 4px;">
+                            HASSELBLAD</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-2 border-bottom border-top border-secondary py-1"
+                            style="letter-spacing: 2px;">ARRI</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <h3 class="m-0 fw-bold fs-1" style="font-family: 'Times New Roman', serif;">徕卡 LEICA</h3>
+                    </div>
+                    <div class="marquee-item">
+                        <div class="d-flex align-items-center border border-2 border-secondary rounded-2 px-3 py-1">
+                            <h4 class="m-0 fw-bolder fs-2" style="font-family: Arial, sans-serif; letter-spacing: 2px;">
+                                DJI</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. About Section -->
+    <section class="section-padding position-relative">
+        <div class="position-absolute top-0 start-0 w-50 h-100 opacity-25"
+            style="background: radial-gradient(circle at left center, rgba(212, 175, 55, 0.05) 0%, transparent 60%); z-index: 0;">
+        </div>
+
+        <div class="container position-relative z-1">
+            <div class="row gx-5 justify-content-between">
+                <!-- Text natively controls the exact height of the row -->
+                <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+                    <div class="d-flex align-items-center mb-4">
+                        <div style="width: 50px; height: 2px; background: var(--accent); margin-right: 15px;"></div>
+                        <h6 class="text-accent text-uppercase fw-bold m-0"
+                            style="letter-spacing: 3px; font-size: 0.8rem;">The Studio</h6>
+                    </div>
+
+                    <h2 class="display-4 fw-bold mb-4 pe-lg-4">
+                        Capturing <span class="fst-italic fw-light"
+                            style="color: var(--accent); font-family: 'Georgia', serif;">Beauty</span><br>in Every
+                        Detail
+                    </h2>
+
+                    <div class="ps-4 mb-5" style="border-left: 2px solid rgba(212, 175, 55, 0.4);">
+                        <p class="fs-5 text-muted m-0" data-cms="about_text" style="line-height: 1.8;">We are
+                            SnapCentral, a premium photography agency dedicated to providing world-class visual stories.
+                        </p>
+                    </div>
+
+                    <!-- Micro-Stats Grid -->
+                    <div class="row g-4 pt-2 pb-2">
+                        <div class="col-6">
+                            <h2 class="fw-bold text-white m-0 d-flex align-items-center">15<span
+                                    class="text-accent fs-4 ms-1">+</span></h2>
+                            <p class="text-muted text-uppercase fw-bold fs-6 m-0"
+                                style="font-size: 0.75rem !important; letter-spacing: 1px;">Years Experience</p>
+                        </div>
+                        <div class="col-6">
+                            <h2 class="fw-bold text-white m-0 d-flex align-items-center">10<span
+                                    class="text-accent fs-4 ms-1">k</span></h2>
+                            <p class="text-muted text-uppercase fw-bold fs-6 m-0"
+                                style="font-size: 0.75rem !important; letter-spacing: 1px;">Shoots Completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image maps exactly to the row height decoupled from its own intrinsic ratio -->
+                <!-- Fix #6: Added min-height so image doesn't collapse on mobile -->
+                <div class="col-lg-6 position-relative mt-5 mt-lg-0" style="min-height: 400px;" data-aos="fade-left">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="padding: 0 15px;">
+
+                        <!-- Offset Golden Architect Frame background -->
+                        <div class="position-absolute rounded-4"
+                            style="border: 2px solid var(--accent); opacity: 0.3; top: 20px; right: -5px; bottom: -20px; left: 35px; z-index: 0;">
+                        </div>
+
+                        <!-- Interactive Main Image Composition -->
+                        <div class="position-relative z-1 w-100 h-100 rounded-4 overflow-hidden shadow-lg border border-light border-opacity-10"
+                            onmouseover="this.querySelector('.modern-img').style.transform='scale(1.08)'"
+                            onmouseout="this.querySelector('.modern-img').style.transform='scale(1)'">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80"
+                                class="modern-img w-100 h-100" alt="Photography Team"
+                                style="filter: brightness(0.85) contrast(1.1); object-fit: cover; border-radius: 1rem !important; transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);">
+
+                            <!-- Floating Glassmorphism Badge overlaid on Image -->
+                            <div class="position-absolute bottom-0 start-0 m-3 m-md-4 p-3 rounded-4"
+                                style="background: rgba(9, 9, 11, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                        style="width: 45px; height: 45px; background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.3);">
+                                        <i class="bi bi-stars text-accent fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-white m-0 fw-bold" style="letter-spacing: 0.5px;">Master Class
+                                        </h6>
+                                        <p class="text-accent m-0 fw-bold"
+                                            style="font-size: 0.75rem; letter-spacing: 0.5px;">Voted #1 Studio</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Services -->
+    <section class="section-padding position-relative"
+        style="background: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="text-center mb-5 pb-3" data-aos="fade-up">
+                <h5 class="text-accent text-uppercase fw-bold mb-2">Expertise</h5>
+                <h2 class="display-5 fw-bold">Our Services</h2>
+            </div>
+            <div class="row g-4" id="services-container">
+                <!-- Loaded via API -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Portfolio Preview -->
+    <section class="section-padding overflow-hidden">
+        <div class="container">
+            <!-- Fix #18: flex-wrap so title and button don't overlap on tablets -->
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 pb-3" data-aos="fade-up">
+                <div>
+                    <h5 class="text-accent text-uppercase fw-bold mb-2">Masterpieces</h5>
+                    <h2 class="display-5 fw-bold m-0">Our Portfolio</h2>
+                </div>
+                <a href="/gallery" class="btn btn-outline-light rounded-pill">View All Works</a>
+            </div>
+        </div>
+
+        <!-- Marquee Slider Area -->
+        <div class="container-fluid px-0 mt-2">
+            <div class="marquee-wrapper" data-aos="fade-in"
+                style="-webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);">
+                <div class="portfolio-marquee" id="portfolio-container">
+                    <!-- Loaded via API -->
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Portfolio Lightbox Modal -->
+    <div class="modal fade" id="portfolioModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg bg-dark">
+                <div class="position-absolute top-0 end-0 m-3 z-3">
+                    <button type="button"
+                        class="btn btn-dark rounded-circle border border-secondary shadow-lg d-flex align-items-center justify-content-center"
+                        data-bs-dismiss="modal" style="width: 45px; height: 45px;">
+                        <i class="bi bi-x-lg text-white"></i>
+                    </button>
+                </div>
+                <div class="row g-0">
+                    <!-- Fix #7: Use min-height + max-height instead of fixed 400px height -->
+                    <div class="col-lg-7 bg-black d-flex align-items-center justify-content-center"
+                        style="min-height: 280px; max-height: 60vh;">
+                        <img src="" id="modalImage" class="img-fluid w-100 h-100 object-fit-cover" alt="Portfolio Image"
+                            style="filter: brightness(0.95);">
+                    </div>
+                    <div class="col-lg-5 p-5 d-flex flex-column justify-content-center"
+                        style="background: rgba(15, 15, 18, 0.95); border-left: 1px solid rgba(255,255,255,0.05);">
+                        <h6 id="modalCategory" class="text-accent text-uppercase fw-bold mb-3 tracking-wider"
+                            style="letter-spacing: 3px;">Category</h6>
+                        <h2 id="modalTitle" class="display-6 fw-bold text-white mb-4">Title</h2>
+                        <a href="/booking"
+                            class="btn btn-outline-light rounded-pill mt-4 w-100 py-3 fw-bold tracking-wider"
+                            style="letter-spacing: 2px;">BOOK SIMILAR SHOOT</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Booking Process -->
+    <section class="section-padding position-relative overflow-hidden"
+        style="background: var(--bg-main); border-top: 1px solid rgba(255,255,255,0.02);">
+        <!-- Abstract cinematic glow -->
+        <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 opacity-25"
+            style="background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%); z-index: 0; pointer-events: none;">
+        </div>
+
+        <div class="container text-center position-relative z-1">
+            <h6 class="text-accent text-uppercase fw-bold mb-3 tracking-wider" data-aos="fade-up"
+                style="letter-spacing: 4px; font-size: 0.8rem;">Workflow</h6>
+            <h2 class="display-4 fw-bold mb-5 pb-5 text-white" data-aos="fade-up" data-aos-delay="100">How It Works</h2>
+
+            <div class="row g-5 position-relative justify-content-center pt-4">
+
+                <!-- Heavy Cinematic Flow Line -->
+                <div class="position-absolute d-none d-lg-block"
+                    style="height: 2px; width: 66%; background: rgba(255,255,255,0.05); top: 112px; left: 17%; z-index: 0; border-radius: 2px; overflow: visible;">
+                    <div class="flow-line-anim position-absolute h-100" style="width: 150px; border-radius: 2px;"></div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="col-lg-4 col-md-6 z-1" data-aos="fade-up" data-aos-delay="200">
+                    <div class="workflow-card p-5 rounded-5 position-relative h-100 border-0 shadow-lg text-start flex-column d-flex overflow-hidden"
+                        style="background: rgba(15, 15, 18, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.05) !important;">
+
+                        <!-- Ghost Number -->
+                        <div class="workflow-ghost-num position-absolute top-0 end-0 p-4 fw-bolder align-items-end d-flex"
+                            style="font-size: 7rem; height: 120px; color: rgba(255,255,255,0.03); z-index: 0; pointer-events: none; user-select: none;">
+                            01</div>
+
+                        <div class="position-relative z-1">
+                            <div class="workflow-icon-ring d-inline-flex align-items-center justify-content-center rounded-circle mb-5 shadow-lg bg-dark"
+                                style="width: 80px; height: 80px; border: 2px solid var(--accent); position: relative;">
+                                <div class="position-absolute w-100 h-100 rounded-circle"
+                                    style="background: rgba(212, 175, 55, 0.2); filter: blur(15px); top: 0; left: 0;">
+                                </div>
+                                <i class="bi bi-calendar2-check fs-3 text-white position-relative z-1"></i>
+                            </div>
+                            <h3 class="mb-3 text-white fw-bold tracking-wider" style="letter-spacing: 1px;">Book Dates
+                            </h3>
+                            <p class="text-muted lh-lg m-0" style="font-size: 1.05rem;">Select your desired continuous
+                                dates and package intuitively through our seamless system.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="col-lg-4 col-md-6 z-1" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-card p-5 rounded-5 position-relative h-100 border-0 shadow-lg text-start flex-column d-flex overflow-hidden"
+                        style="background: rgba(15, 15, 18, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.05) !important;">
+
+                        <!-- Ghost Number -->
+                        <div class="workflow-ghost-num position-absolute top-0 end-0 p-4 fw-bolder align-items-end d-flex"
+                            style="font-size: 7rem; height: 120px; color: rgba(255,255,255,0.03); z-index: 0; pointer-events: none; user-select: none;">
+                            02</div>
+
+                        <div class="position-relative z-1">
+                            <div class="workflow-icon-ring d-inline-flex align-items-center justify-content-center rounded-circle mb-5 shadow-lg bg-dark"
+                                style="width: 80px; height: 80px; border: 2px solid var(--accent); position: relative;">
+                                <div class="position-absolute w-100 h-100 rounded-circle"
+                                    style="background: rgba(212, 175, 55, 0.2); filter: blur(15px); top: 0; left: 0;">
+                                </div>
+                                <i class="bi bi-camera-fill fs-3 text-white position-relative z-1"></i>
+                            </div>
+                            <h3 class="mb-3 text-white fw-bold tracking-wider" style="letter-spacing: 1px;">The Shoot
+                            </h3>
+                            <p class="text-white-50 lh-lg m-0" style="font-size: 1.05rem;">We capture your beautiful
+                                memories at the chosen location with industry-leading precision and lighting.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="col-lg-4 col-md-6 z-1" data-aos="fade-up" data-aos-delay="400">
+                    <div class="workflow-card p-5 rounded-5 position-relative h-100 border-0 shadow-lg text-start flex-column d-flex overflow-hidden"
+                        style="background: rgba(15, 15, 18, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.05) !important;">
+
+                        <!-- Ghost Number -->
+                        <div class="workflow-ghost-num position-absolute top-0 end-0 p-4 fw-bolder align-items-end d-flex"
+                            style="font-size: 7rem; height: 120px; color: rgba(255,255,255,0.03); z-index: 0; pointer-events: none; user-select: none;">
+                            03</div>
+
+                        <div class="position-relative z-1">
+                            <div class="workflow-icon-ring d-inline-flex align-items-center justify-content-center rounded-circle mb-5 shadow-lg bg-dark"
+                                style="width: 80px; height: 80px; border: 2px solid var(--accent); position: relative;">
+                                <div class="position-absolute w-100 h-100 rounded-circle"
+                                    style="background: rgba(212, 175, 55, 0.2); filter: blur(15px); top: 0; left: 0;">
+                                </div>
+                                <i class="bi bi-image-fill fs-3 text-white position-relative z-1"></i>
+                            </div>
+                            <h3 class="mb-3 text-white fw-bold tracking-wider" style="letter-spacing: 1px;">Final
+                                Delivery</h3>
+                            <p class="text-muted lh-lg m-0" style="font-size: 1.05rem;">Receive professionally edited,
+                                meticulously color-graded photos directly to your digital vault.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                /* Setup standard card animations */
+                .workflow-card {
+                    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+                    cursor: crosshair;
+                }
+
+                .workflow-card .workflow-ghost-num {
+                    transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+                    transform-origin: top right;
+                }
+
+                .workflow-card .workflow-icon-ring {
+                    transition: all 0.5s ease;
+                }
+
+                /* Standard Card Hover */
+                .workflow-card:hover {
+                    transform: translateY(-15px);
+                    background: rgba(255, 255, 255, 0.03) !important;
+                    border-color: rgba(212, 175, 55, 0.4) !important;
+                }
+
+                /* Deep Children Hover Animations */
+                .workflow-card:hover .workflow-ghost-num {
+                    transform: scale(1.15) translateY(-5px) translateX(-5px);
+                    color: rgba(212, 175, 55, 0.08) !important;
+                    /* Glows golden */
+                }
+
+                .workflow-card:hover .workflow-icon-ring {
+                    transform: rotate(-10deg) scale(1.05);
+                    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3) !important;
+                }
+
+                /* Laser Beam */
+                .flow-line-anim {
+                    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+                    animation: flowPulse 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+                    filter: drop-shadow(0 0 8px var(--accent));
+                }
+
+                @keyframes flowPulse {
+                    0% {
+                        left: -10%;
+                        opacity: 0;
+                    }
+
+                    20% {
+                        opacity: 1;
+                        filter: drop-shadow(0 0 12px var(--accent));
+                    }
+
+                    80% {
+                        opacity: 1;
+                        filter: drop-shadow(0 0 12px var(--accent));
+                    }
+
+                    100% {
+                        left: 100%;
+                        opacity: 0;
+                    }
+                }
+            </style>
+        </div>
+    </section>
+
+    <!-- 7. Pricing -->
+    <section class="section-padding position-relative"
+        style="background: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="text-center mb-5 pb-3" data-aos="fade-up">
+                <h5 class="text-accent text-uppercase fw-bold mb-2">Investment</h5>
+                <h2 class="display-5 fw-bold">Pricing Plans</h2>
+            </div>
+            <div class="row justify-content-center g-4" id="pricing-container">
+                <!-- Loaded via API -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Testimonials -->
+    <section class="section-padding text-center position-relative overflow-hidden"
+        style="background: var(--bg-main); border-top: 1px solid rgba(255,255,255,0.02);">
+        <!-- Cinematic Background Glow -->
+        <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 opacity-25"
+            style="background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 60%); z-index: 0; pointer-events: none;">
+        </div>
+
+        <div class="container position-relative z-1" data-aos="zoom-in" data-aos-duration="1000">
+            <h2 class="mb-5 pb-4 display-5 fw-bold text-white">Client Success Stories</h2>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="testimonial-card p-5 p-md-5 rounded-5 position-relative shadow-lg overflow-hidden"
+                        style="background: rgba(15, 15, 18, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.05); transition: all 0.5s ease; cursor: default;"
+                        onmouseover="this.style.transform='scale(1.02)'; this.style.background='rgba(255,255,255,0.03)'; this.style.borderColor='rgba(212, 175, 55, 0.4)';"
+                        onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(15, 15, 18, 0.6)'; this.style.borderColor='rgba(255,255,255,0.05)';">
+
+                        <!-- Elegant Top Quote Accent -->
+                        <div class="mb-4 d-flex justify-content-center">
+                            <i class="bi bi-quote"
+                                style="font-size: 4.5rem; color: rgba(212, 175, 55, 0.2); line-height: 1; transform: translateY(-10px);"></i>
+                        </div>
+
+                        <!-- Top Title Area -->
+                        <div class="d-flex align-items-center justify-content-center mb-5 position-relative z-1"
+                            style="margin-top: -20px;">
+                            <div style="height: 1px; width: 40px; background: var(--accent); opacity: 0.5;"></div>
+                            <h6 class="text-accent text-uppercase fw-bold m-0 mx-3 tracking-wider pb-1"
+                                style="letter-spacing: 4px; font-size: 0.8rem;">Featured Review</h6>
+                            <div style="height: 1px; width: 40px; background: var(--accent); opacity: 0.5;"></div>
+                        </div>
+
+                        <!-- Carousel Wrapper -->
+                        <div id="testimonialSlider" class="carousel slide carousel-fade" data-bs-ride="carousel"
+                            data-bs-interval="5000" data-bs-pause="hover">
+                            <div class="carousel-inner">
+
+                                <!-- Review 1 -->
+                                <div class="carousel-item active">
+                                    <blockquote class="blockquote border-0 p-0 m-0 position-relative z-1">
+                                        <p class="mb-5 fw-light fst-italic lh-base text-white px-md-4"
+                                            style="font-size: 2.1rem; font-family: 'Playfair Display', 'Georgia', serif; line-height: 1.6 !important; text-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                                            "The photos are beyond breathtaking. SnapCentral captured moments I didn't
+                                            even know were happening. Their team is top tier."
+                                        </p>
+                                        <div class="mx-auto mb-4"
+                                            style="height: 1px; width: 100px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);">
+                                        </div>
+                                        <footer
+                                            class="blockquote-footer mt-4 fs-6 text-accent text-uppercase tracking-wider fw-bold m-0"
+                                            style="letter-spacing: 2px;">
+                                            <div class="d-flex align-items-center justify-content-center mt-2">
+                                                <div class="rounded-circle overflow-hidden shadow-lg border border-secondary me-3"
+                                                    style="width: 50px; height: 50px; background: #111;">
+                                                    <i
+                                                        class="bi bi-star-fill text-accent d-flex h-100 align-items-center justify-content-center"></i>
+                                                </div>
+                                                <div class="text-start">
+                                                    <span class="text-white d-block fw-bolder mb-1"
+                                                        style="font-size: 1.1rem; letter-spacing: 1px;">Elena
+                                                        Rostova</span>
+                                                    <span class="text-white-50" style="font-size: 0.8rem;">CREATIVE
+                                                        DIRECTOR</span>
+                                                </div>
+                                            </div>
+                                        </footer>
+                                    </blockquote>
+                                </div>
+
+                                <!-- Review 2 -->
+                                <div class="carousel-item">
+                                    <blockquote class="blockquote border-0 p-0 m-0 position-relative z-1">
+                                        <p class="mb-5 fw-light fst-italic lh-base text-white px-md-4"
+                                            style="font-size: 2.1rem; font-family: 'Playfair Display', 'Georgia', serif; line-height: 1.6 !important; text-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                                            "An incredible eye for detail. The final lighting and color grading on our
+                                            wedding album literally brought us to tears. Absolutely flawless."
+                                        </p>
+                                        <div class="mx-auto mb-4"
+                                            style="height: 1px; width: 100px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);">
+                                        </div>
+                                        <footer
+                                            class="blockquote-footer mt-4 fs-6 text-accent text-uppercase tracking-wider fw-bold m-0"
+                                            style="letter-spacing: 2px;">
+                                            <div class="d-flex align-items-center justify-content-center mt-2">
+                                                <div class="rounded-circle overflow-hidden shadow-lg border border-secondary me-3"
+                                                    style="width: 50px; height: 50px; background: #111;">
+                                                    <i
+                                                        class="bi bi-heart-fill text-accent d-flex h-100 align-items-center justify-content-center"></i>
+                                                </div>
+                                                <div class="text-start">
+                                                    <span class="text-white d-block fw-bolder mb-1"
+                                                        style="font-size: 1.1rem; letter-spacing: 1px;">James & Sarah
+                                                        Hayes</span>
+                                                    <span class="text-white-50" style="font-size: 0.8rem;">WEDDING
+                                                        CLIENTS</span>
+                                                </div>
+                                            </div>
+                                        </footer>
+                                    </blockquote>
+                                </div>
+
+                                <!-- Review 3 -->
+                                <div class="carousel-item">
+                                    <blockquote class="blockquote border-0 p-0 m-0 position-relative z-1">
+                                        <p class="mb-5 fw-light fst-italic lh-base text-white px-md-4"
+                                            style="font-size: 2.1rem; font-family: 'Playfair Display', 'Georgia', serif; line-height: 1.6 !important; text-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                                            "Working with SnapCentral was a gamechanger for our brand campaign. The
+                                            commercial shots are sharp, dynamic, and tell the perfect story."
+                                        </p>
+                                        <div class="mx-auto mb-4"
+                                            style="height: 1px; width: 100px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);">
+                                        </div>
+                                        <footer
+                                            class="blockquote-footer mt-4 fs-6 text-accent text-uppercase tracking-wider fw-bold m-0"
+                                            style="letter-spacing: 2px;">
+                                            <div class="d-flex align-items-center justify-content-center mt-2">
+                                                <div class="rounded-circle overflow-hidden shadow-lg border border-secondary me-3"
+                                                    style="width: 50px; height: 50px; background: #111;">
+                                                    <i
+                                                        class="bi bi-building text-accent d-flex h-100 align-items-center justify-content-center"></i>
+                                                </div>
+                                                <div class="text-start">
+                                                    <span class="text-white d-block fw-bolder mb-1"
+                                                        style="font-size: 1.1rem; letter-spacing: 1px;">Daniel
+                                                        Vance</span>
+                                                    <span class="text-white-50" style="font-size: 0.8rem;">CEO, VANTAGE
+                                                        MEDIA</span>
+                                                </div>
+                                            </div>
+                                        </footer>
+                                    </blockquote>
+                                </div>
+
+                                <!-- Review 4 -->
+                                <div class="carousel-item">
+                                    <blockquote class="blockquote border-0 p-0 m-0 position-relative z-1">
+                                        <p class="mb-5 fw-light fst-italic lh-base text-white px-md-4"
+                                            style="font-size: 2.1rem; font-family: 'Playfair Display', 'Georgia', serif; line-height: 1.6 !important; text-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                                            "I've modelled all across Europe, and the SnapCentral lens is something very
+                                            special. The fashion editorial shoots are pure gold."
+                                        </p>
+                                        <div class="mx-auto mb-4"
+                                            style="height: 1px; width: 100px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);">
+                                        </div>
+                                        <footer
+                                            class="blockquote-footer mt-4 fs-6 text-accent text-uppercase tracking-wider fw-bold m-0"
+                                            style="letter-spacing: 2px;">
+                                            <div class="d-flex align-items-center justify-content-center mt-2">
+                                                <div class="rounded-circle overflow-hidden shadow-lg border border-secondary me-3"
+                                                    style="width: 50px; height: 50px; background: #111;">
+                                                    <i
+                                                        class="bi bi-gem text-accent d-flex h-100 align-items-center justify-content-center"></i>
+                                                </div>
+                                                <div class="text-start">
+                                                    <span class="text-white d-block fw-bolder mb-1"
+                                                        style="font-size: 1.1rem; letter-spacing: 1px;">Sophia
+                                                        Lin</span>
+                                                    <span class="text-white-50" style="font-size: 0.8rem;">FASHION
+                                                        MODEL</span>
+                                                </div>
+                                            </div>
+                                        </footer>
+                                    </blockquote>
+                                </div>
+
+                                <!-- Review 5 -->
+                                <div class="carousel-item">
+                                    <blockquote class="blockquote border-0 p-0 m-0 position-relative z-1">
+                                        <p class="mb-5 fw-light fst-italic lh-base text-white px-md-4"
+                                            style="font-size: 2.1rem; font-family: 'Playfair Display', 'Georgia', serif; line-height: 1.6 !important; text-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                                            "We wanted a perfect mix of drone footage and candid family moments during
+                                            our retreat. They delivered a cinematic masterpiece."
+                                        </p>
+                                        <div class="mx-auto mb-4"
+                                            style="height: 1px; width: 100px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);">
+                                        </div>
+                                        <footer
+                                            class="blockquote-footer mt-4 fs-6 text-accent text-uppercase tracking-wider fw-bold m-0"
+                                            style="letter-spacing: 2px;">
+                                            <div class="d-flex align-items-center justify-content-center mt-2">
+                                                <div class="rounded-circle overflow-hidden shadow-lg border border-secondary me-3"
+                                                    style="width: 50px; height: 50px; background: #111;">
+                                                    <i
+                                                        class="bi bi-people-fill text-accent d-flex h-100 align-items-center justify-content-center"></i>
+                                                </div>
+                                                <div class="text-start">
+                                                    <span class="text-white d-block fw-bolder mb-1"
+                                                        style="font-size: 1.1rem; letter-spacing: 1px;">The Harrison
+                                                        Family</span>
+                                                    <span class="text-white-50" style="font-size: 0.8rem;">ANNUAL
+                                                        RETREAT</span>
+                                                </div>
+                                            </div>
+                                        </footer>
+                                    </blockquote>
+                                </div>
+
+                                <!-- Review 6 -->
+                                <div class="carousel-item">
+                                    <blockquote class="blockquote border-0 p-0 m-0 position-relative z-1">
+                                        <p class="mb-5 fw-light fst-italic lh-base text-white px-md-4"
+                                            style="font-size: 2.1rem; font-family: 'Playfair Display', 'Georgia', serif; line-height: 1.6 !important; text-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                                            "Every single frame looked like it belonged in a high-end magazine. Their
+                                            professionalism and creative direction are unparalleled."
+                                        </p>
+                                        <div class="mx-auto mb-4"
+                                            style="height: 1px; width: 100px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);">
+                                        </div>
+                                        <footer
+                                            class="blockquote-footer mt-4 fs-6 text-accent text-uppercase tracking-wider fw-bold m-0"
+                                            style="letter-spacing: 2px;">
+                                            <div class="d-flex align-items-center justify-content-center mt-2">
+                                                <div class="rounded-circle overflow-hidden shadow-lg border border-secondary me-3"
+                                                    style="width: 50px; height: 50px; background: #111;">
+                                                    <i
+                                                        class="bi bi-person-video2 text-accent d-flex h-100 align-items-center justify-content-center"></i>
+                                                </div>
+                                                <div class="text-start">
+                                                    <span class="text-white d-block fw-bolder mb-1"
+                                                        style="font-size: 1.1rem; letter-spacing: 1px;">Michael
+                                                        Torres</span>
+                                                    <span class="text-white-50" style="font-size: 0.8rem;">FILM
+                                                        ACTOR</span>
+                                                </div>
+                                            </div>
+                                        </footer>
+                                    </blockquote>
+                                </div>
+
+                                <!-- Review 7 -->
+                                <div class="carousel-item">
+                                    <blockquote class="blockquote border-0 p-0 m-0 position-relative z-1">
+                                        <p class="mb-5 fw-light fst-italic lh-base text-white px-md-4"
+                                            style="font-size: 2.1rem; font-family: 'Playfair Display', 'Georgia', serif; line-height: 1.6 !important; text-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                                            "Capturing the essence of live concerts is notoriously difficult.
+                                            SnapCentral nailed the energy, lights, and crowd emotion perfectly."
+                                        </p>
+                                        <div class="mx-auto mb-4"
+                                            style="height: 1px; width: 100px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);">
+                                        </div>
+                                        <footer
+                                            class="blockquote-footer mt-4 fs-6 text-accent text-uppercase tracking-wider fw-bold m-0"
+                                            style="letter-spacing: 2px;">
+                                            <div class="d-flex align-items-center justify-content-center mt-2">
+                                                <div class="rounded-circle overflow-hidden shadow-lg border border-secondary me-3"
+                                                    style="width: 50px; height: 50px; background: #111;">
+                                                    <i
+                                                        class="bi bi-music-note-list text-accent d-flex h-100 align-items-center justify-content-center"></i>
+                                                </div>
+                                                <div class="text-start">
+                                                    <span class="text-white d-block fw-bolder mb-1"
+                                                        style="font-size: 1.1rem; letter-spacing: 1px;">Neon Nights
+                                                        Festival</span>
+                                                    <span class="text-white-50" style="font-size: 0.8rem;">EVENT
+                                                        ORGANIZERS</span>
+                                                </div>
+                                            </div>
+                                        </footer>
+                                    </blockquote>
+                                </div>
+
+                                <!-- Review 8 -->
+                                <div class="carousel-item">
+                                    <blockquote class="blockquote border-0 p-0 m-0 position-relative z-1">
+                                        <p class="mb-5 fw-light fst-italic lh-base text-white px-md-4"
+                                            style="font-size: 2.1rem; font-family: 'Playfair Display', 'Georgia', serif; line-height: 1.6 !important; text-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                                            "From the initial consultation to the ultra-HD digital vault delivery, the
+                                            entire workflow was seamless, premium, and stress-free."
+                                        </p>
+                                        <div class="mx-auto mb-4"
+                                            style="height: 1px; width: 100px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);">
+                                        </div>
+                                        <footer
+                                            class="blockquote-footer mt-4 fs-6 text-accent text-uppercase tracking-wider fw-bold m-0"
+                                            style="letter-spacing: 2px;">
+                                            <div class="d-flex align-items-center justify-content-center mt-2">
+                                                <div class="rounded-circle overflow-hidden shadow-lg border border-secondary me-3"
+                                                    style="width: 50px; height: 50px; background: #111;">
+                                                    <i
+                                                        class="bi bi-brush text-accent d-flex h-100 align-items-center justify-content-center"></i>
+                                                </div>
+                                                <div class="text-start">
+                                                    <span class="text-white d-block fw-bolder mb-1"
+                                                        style="font-size: 1.1rem; letter-spacing: 1px;">Emily
+                                                        Chen</span>
+                                                    <span class="text-white-50" style="font-size: 0.8rem;">ART
+                                                        DIRECTOR</span>
+                                                </div>
+                                            </div>
+                                        </footer>
+                                    </blockquote>
+                                </div>
+
+                            </div>
+
+                            <!-- Custom Minimalist Carousel Controls hidden inside the glass -->
+                            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialSlider"
+                                data-bs-slide="prev" style="width: 5%; opacity: 0; transition: opacity 0.5s;">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#testimonialSlider"
+                                data-bs-slide="next" style="width: 5%; opacity: 0; transition: opacity 0.5s;">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hover CSS to show arrows -->
+                    <style>
+                        .testimonial-card:hover .carousel-control-prev,
+                        .testimonial-card:hover .carousel-control-next {
+                            opacity: 0.6 !important;
+                        }
+
+                        .testimonial-card .carousel-control-prev:hover,
+                        .testimonial-card .carousel-control-next:hover {
+                            opacity: 1 !important;
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Why Choose Us -->
+    <section class="section-padding bg-dark mt-5 position-relative overflow-hidden"
+        style="border-top: 1px solid rgba(255,255,255,0.02); z-index: 1;">
+        <!-- Environmental Cinematic Glow -->
+        <div class="position-absolute top-0 end-0 translate-middle-y w-50 h-100 opacity-25"
+            style="background: radial-gradient(circle at center right, rgba(212, 175, 55, 0.08) 0%, transparent 60%); z-index: 0; pointer-events: none;">
+        </div>
+
+        <div class="container position-relative z-1">
+            <div class="row align-items-stretch g-5">
+
+                <!-- Left Hand Details Grid -->
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="mb-2">
+                        <h6 class="text-accent mb-3 text-uppercase fw-bold tracking-wider"
+                            style="letter-spacing: 4px; font-size: 0.8rem;">Excellence</h6>
+                        <h2 class="display-5 fw-bold mb-4 text-white">Why Choose Us?</h2>
+                    </div>
+
+                    <div class="row g-4 mt-2">
+                        <!-- Capability 1 -->
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                            <div class="capability-card p-4 rounded-4 h-100 border-0"
+                                style="background: rgba(15, 15, 18, 0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.05) !important; transition: all 0.4s ease;"
+                                onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(212, 175, 55, 0.4) !important'; this.style.background='rgba(25, 25, 30, 0.8)';"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255,255,255,0.05) !important'; this.style.background='rgba(15, 15, 18, 0.6)';">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center mb-4 border border-secondary"
+                                    style="width: 55px; height: 55px; background: rgba(0,0,0,0.5);">
+                                    <i class="bi bi-award-fill text-accent fs-4 drop-shadow-accent"></i>
+                                </div>
+                                <h5 class="text-white fw-bold mb-3">Decade of Experience</h5>
+                                <p class="text-white-50 m-0" style="font-size: 0.95rem; line-height: 1.6;">Mastering
+                                    visual storytelling across thousands of high-profile assignments with unparalleled
+                                    precision.</p>
+                            </div>
+                        </div>
+
+                        <!-- Capability 2 -->
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="capability-card p-4 rounded-4 h-100 border-0"
+                                style="background: rgba(15, 15, 18, 0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.05) !important; transition: all 0.4s ease;"
+                                onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(212, 175, 55, 0.4) !important'; this.style.background='rgba(25, 25, 30, 0.8)';"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255,255,255,0.05) !important'; this.style.background='rgba(15, 15, 18, 0.6)';">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center mb-4 border border-secondary"
+                                    style="width: 55px; height: 55px; background: rgba(0,0,0,0.5);">
+                                    <i class="bi bi-camera-reels-fill text-accent fs-4 drop-shadow-accent"></i>
+                                </div>
+                                <h5 class="text-white fw-bold mb-3">State-of-the-Art Gear</h5>
+                                <p class="text-white-50 m-0" style="font-size: 0.95rem; line-height: 1.6;">Shooting
+                                    strictly on cinema-grade digital medium format systems and premium prime lenses.</p>
+                            </div>
+                        </div>
+
+                        <!-- Capability 3 -->
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                            <div class="capability-card p-4 rounded-4 h-100 border-0"
+                                style="background: rgba(15, 15, 18, 0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.05) !important; transition: all 0.4s ease;"
+                                onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(212, 175, 55, 0.4) !important'; this.style.background='rgba(25, 25, 30, 0.8)';"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255,255,255,0.05) !important'; this.style.background='rgba(15, 15, 18, 0.6)';">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center mb-4 border border-secondary"
+                                    style="width: 55px; height: 55px; background: rgba(0,0,0,0.5);">
+                                    <i class="bi bi-magic text-accent fs-4 drop-shadow-accent"></i>
+                                </div>
+                                <h5 class="text-white fw-bold mb-3">High-End Retouching</h5>
+                                <p class="text-white-50 m-0" style="font-size: 0.95rem; line-height: 1.6;">
+                                    Pixel-perfect, flawless editorial color grading & manual skin retouching by our
+                                    dedicated engineers.</p>
+                            </div>
+                        </div>
+
+                        <!-- Capability 4 -->
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                            <div class="capability-card p-4 rounded-4 h-100 border-0"
+                                style="background: rgba(15, 15, 18, 0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.05) !important; transition: all 0.4s ease;"
+                                onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(212, 175, 55, 0.4) !important'; this.style.background='rgba(25, 25, 30, 0.8)';"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255,255,255,0.05) !important'; this.style.background='rgba(15, 15, 18, 0.6)';">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center mb-4 border border-secondary"
+                                    style="width: 55px; height: 55px; background: rgba(0,0,0,0.5);">
+                                    <i class="bi bi-rocket-takeoff-fill text-accent fs-4 drop-shadow-accent"></i>
+                                </div>
+                                <h5 class="text-white fw-bold mb-3">Unmatched Turnaround</h5>
+                                <p class="text-white-50 m-0" style="font-size: 0.95rem; line-height: 1.6;">
+                                    Lightning-fast, strictly curated digital vault delivery within 48 hours for top tier
+                                    packages.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hand CTA Promotion Box (Digital Viewfinder) -->
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="h-100 p-5 p-xl-5 text-center rounded-5 border shadow-lg position-relative overflow-hidden d-flex flex-column justify-content-center align-items-center viewfinder-container"
+                        style="background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(40px); border: 1px solid rgba(255, 255, 255, 0.05) !important; transition: all 0.5s ease; cursor: pointer;">
+
+                        <!-- Corner Brackets -->
+                        <div class="viewfinder-bracket top-left"></div>
+                        <div class="viewfinder-bracket top-right"></div>
+                        <div class="viewfinder-bracket bottom-left"></div>
+                        <div class="viewfinder-bracket bottom-right"></div>
+
+                        <!-- Scanning Line -->
+                        <div class="viewfinder-scan"></div>
+
+                        <!-- Central Focus Ring -->
+                        <div class="focus-ring-outer">
+                            <div class="focus-ring-inner"></div>
+                        </div>
+
+                        <!-- Digital Readouts -->
+                        <div class="digital-readout top-left-text">REC [●]</div>
+                        <div class="digital-readout top-right-text">4K 60FPS</div>
+                        <div class="digital-readout bottom-left-text">ISO 100</div>
+                        <div class="digital-readout bottom-right-text">F/1.8</div>
+
+                        <div class="position-relative z-1 w-100 px-lg-3">
+                            <div class="d-inline-flex bg-accent rounded-circle align-items-center justify-content-center mb-4 shadow focus-pulse"
+                                style="width: 70px; height: 70px;">
+                                <i class="bi bi-camera-fill fs-1 text-dark"></i>
+                            </div>
+
+                            <h6 class="text-white text-uppercase tracking-wider fw-light mb-3"
+                                style="letter-spacing: 5px; font-size: 0.9rem; opacity: 0.8;">Special Assignment</h6>
+                            <h3 data-cms="banner_text" class="fw-bold lh-base display-6 text-white mb-5"
+                                style="text-shadow: 0 0 20px rgba(0,0,0,0.8);">
+                                Secure your elite session today and unlock <span
+                                    class="text-accent underline-accent">20% off</span> your first booking.
+                            </h3>
+
+                            <a href="/booking"
+                                class="btn btn-accent py-3 px-5 rounded-pill fw-bold text-dark w-75 position-relative overflow-hidden claim-btn"
+                                style="letter-spacing: 1px;">
+                                INITIALIZE BOOKING <i class="bi bi-bullseye ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .drop-shadow-accent {
+                filter: drop-shadow(0 0 5px var(--accent));
+            }
+
+            .btn-accent {
+                background-color: var(--accent);
+                color: #000;
+            }
+
+            .btn-accent:hover {
+                background-color: #f1c40f;
+                color: #000;
+            }
+
+            /* Background Animations */
+            .pulse-glow {
+                animation: pulseGlow 4s ease-in-out infinite;
+            }
+
+            @keyframes pulseGlow {
+
+                0%,
+                100% {
+                    opacity: 0.15;
+                    transform: scale(0.9);
+                }
+
+                50% {
+                    opacity: 0.35;
+                    transform: scale(1.1);
+                }
+            }
+
+            .float-camera {
+                animation: floatCamera 8s ease-in-out infinite;
+            }
+
+            @keyframes floatCamera {
+
+                0%,
+                100% {
+                    transform: translateY(0) rotate(-15deg);
+                }
+
+                50% {
+                    transform: translateY(-30px) rotate(-10deg);
+                }
+            }
+
+            /* Viewfinder Styles */
+            .viewfinder-container:hover {
+                background: rgba(15, 15, 18, 0.95) !important;
+                border-color: rgba(212, 175, 55, 0.3) !important;
+            }
+
+            /* Corner Brackets staying subtle */
+            .viewfinder-bracket {
+                position: absolute;
+                width: 15px;
+                height: 15px;
+                border: 1px solid rgba(212, 175, 55, 0.4);
+                transition: all 0.5s ease;
+                z-index: 2;
+            }
+
+            .top-left {
+                top: 15px;
+                left: 15px;
+                border-right: none;
+                border-bottom: none;
+            }
+
+            .top-right {
+                top: 15px;
+                right: 15px;
+                border-left: none;
+                border-bottom: none;
+            }
+
+            .bottom-left {
+                bottom: 15px;
+                left: 15px;
+                border-right: none;
+                border-top: none;
+            }
+
+            .bottom-right {
+                bottom: 15px;
+                right: 15px;
+                border-left: none;
+                border-top: none;
+            }
+
+            .viewfinder-scan {
+                position: absolute;
+                top: -100%;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+                opacity: 0.3;
+                animation: scan 4s linear infinite;
+                z-index: 1;
+            }
+
+            @keyframes scan {
+                0% {
+                    top: -10%;
+                }
+
+                100% {
+                    top: 110%;
+                }
+            }
+
+            .focus-ring-outer {
+                position: absolute;
+                width: 150px;
+                height: 150px;
+                border: 1px dashed rgba(212, 175, 55, 0.2);
+                border-radius: 50%;
+                animation: rotate 10s linear infinite;
+                z-index: 1;
+            }
+
+            .focus-ring-inner {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 10px;
+                height: 10px;
+                background: var(--accent);
+                border-radius: 50%;
+                box-shadow: 0 0 10px var(--accent);
+                animation: pulseFocus 2s ease-in-out infinite;
+            }
+
+            @keyframes rotate {
+                from {
+                    transform: rotate(0deg);
+                }
+
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            @keyframes pulseFocus {
+
+                0%,
+                100% {
+                    opacity: 0.3;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+
+                50% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1.5);
+                }
+            }
+
+            .digital-readout {
+                position: absolute;
+                font-family: monospace;
+                font-size: 0.7rem;
+                color: var(--accent);
+                opacity: 0.5;
+                z-index: 2;
+                letter-spacing: 2px;
+            }
+
+            .top-left-text {
+                top: 25px;
+                left: 60px;
+                color: #ff4444;
+            }
+
+            .top-right-text {
+                top: 25px;
+                right: 60px;
+            }
+
+            .bottom-left-text {
+                bottom: 25px;
+                left: 60px;
+            }
+
+            .bottom-right-text {
+                bottom: 25px;
+                right: 60px;
+            }
+
+            .focus-pulse {
+                animation: focusPulse 2s infinite;
+            }
+
+            @keyframes focusPulse {
+                0% {
+                    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+                }
+
+                70% {
+                    box-shadow: 0 0 0 20px rgba(212, 175, 55, 0);
+                }
+
+                100% {
+                    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+                }
+            }
+
+            .underline-accent {
+                border-bottom: 2px solid var(--accent);
+                padding-bottom: 2px;
+            }
+
+            .claim-btn:hover {
+                background-color: #f1c40f !important;
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+            }
+        </style>
+    </section>
+
+    <!-- 10. Contact Section -->
+    <section id="contact" class="section-padding position-relative overflow-hidden"
+        style="background: var(--bg-main); min-height: 85vh; display: flex; align-items: center;">
+
+        <!-- Environmental cinematic glow -->
+        <div class="position-absolute bottom-0 start-0 translate-middle-y w-50 h-100 opacity-20"
+            style="background: radial-gradient(circle at center left, rgba(212, 175, 55, 0.08) 0%, transparent 60%); z-index: 0; pointer-events: none;">
+        </div>
+
+        <div class="container position-relative z-1">
+            <div class="row g-5 align-items-center justify-content-center">
+
+                <!-- Left Details: Mastered Alignment -->
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="pe-lg-4">
+                        <div class="d-flex align-items-center mb-4">
+                            <div style="width: 40px; height: 1px; background: var(--accent); margin-right: 15px;"></div>
+                            <h6 class="text-accent text-uppercase fw-bold m-0 tracking-wider"
+                                style="letter-spacing: 4px; font-size: 0.75rem;">Connect</h6>
+                        </div>
+
+                        <h2 class="display-4 fw-bold mb-4 text-white">Let's Create<br><span class="fst-italic"
+                                style="color: var(--accent); font-family: 'Playfair Display', serif;">Magic.</span></h2>
+
+                        <p class="fs-5 text-white-50 mb-5 pe-md-5" style="line-height: 1.8; font-weight: 300;">Ready to
+                            book your premium session or have a specific vision in mind? We'd love to hear from you.
+                            Drop us a message.</p>
+
+                        <!-- Streamlined Contact List -->
+                        <div class="contact-details-list">
+                            <div class="d-flex mb-4 align-items-center transition-all hover-glow">
+                                <div class="rounded-circle d-flex justify-content-center align-items-center bg-dark me-4 shadow-sm"
+                                    style="width: 45px; height: 45px; border: 1px solid rgba(212, 175, 55, 0.2);">
+                                    <i class="bi bi-geo-alt-fill text-accent"></i>
+                                </div>
+                                <div class="text-white-50 fs-6" data-cms="contact_address">123 Photo Street, NYC</div>
+                            </div>
+                            <div class="d-flex mb-4 align-items-center transition-all hover-glow">
+                                <div class="rounded-circle d-flex justify-content-center align-items-center bg-dark me-4 shadow-sm"
+                                    style="width: 45px; height: 45px; border: 1px solid rgba(212, 175, 55, 0.2);">
+                                    <i class="bi bi-envelope-fill text-accent"></i>
+                                </div>
+                                <div class="text-white-50 fs-6" data-cms="contact_email">contact@snapcentral.com</div>
+                            </div>
+                            <div class="d-flex align-items-center transition-all hover-glow">
+                                <div class="rounded-circle d-flex justify-content-center align-items-center bg-dark me-4 shadow-sm"
+                                    style="width: 45px; height: 45px; border: 1px solid rgba(212, 175, 55, 0.2);">
+                                    <i class="bi bi-telephone-fill text-accent"></i>
+                                </div>
+                                <div class="text-white-50 fs-6" data-cms="contact_phone">+1 800 555 0199</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Glass Form -->
+                <div class="col-lg-7" data-aos="fade-left" data-aos-delay="200">
+                    <div class="card p-4 p-md-5 border-0 rounded-5 shadow-2xl position-relative overflow-hidden"
+                        style="background: rgba(15, 15, 18, 0.75); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.08) !important;">
+
+                        <div class="mb-4">
+                            <h3 class="text-white fw-bold mb-2">Send a Message</h3>
+                            <p class="text-white-50 fs-6">We typically respond within 24 hours.</p>
+                        </div>
+
+                        <form id="contact-form">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating group">
+                                        <input type="text" class="form-control premium-field text-white" id="name"
+                                            placeholder="Full Name" required>
+                                        <label for="name" class="text-white-50">Full Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating group">
+                                        <input type="email" class="form-control premium-field text-white" id="email"
+                                            placeholder="Email Address" required>
+                                        <label for="email" class="text-white-50">Email Address</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating group">
+                                        <textarea class="form-control premium-field text-white" id="message"
+                                            style="height: 150px" placeholder="How can we help you?"
+                                            required></textarea>
+                                        <label for="message" class="text-white-50">How can we help you?</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-4 text-end">
+                                    <button type="submit"
+                                        class="submit-btn py-3 px-5 rounded-pill fw-bold w-100 position-relative">
+                                        SEND MESSAGE
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            /* Final fix for floating label glitch: Force transparency on label and all pseudo-elements */
+            .form-floating>label,
+            .form-floating>label::after {
+                background: transparent !important;
+                padding-left: 1.25rem !important;
+                color: rgba(255, 255, 255, 0.4) !important;
+                transition: all 0.3s ease !important;
+            }
+
+            .form-floating>.form-control:focus~label,
+            .form-floating>.form-control:not(:placeholder-shown)~label {
+                background: transparent !important;
+                padding: 0.5rem 1.25rem !important;
+                color: var(--accent) !important;
+                opacity: 1 !important;
+            }
+
+            .premium-field {
+                background: rgba(10, 10, 12, 0.6) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-radius: 12px !important;
+                transition: all 0.3s ease;
+                color: white !important;
+                padding-top: 1.625rem !important;
+                padding-bottom: 0.625rem !important;
+            }
+
+            .premium-field:focus {
+                background: rgba(10, 10, 12, 0.9) !important;
+                border-color: var(--accent) !important;
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.1) !important;
+            }
+
+            .submit-btn {
+                background: var(--accent);
+                color: #000;
+                transition: all 0.4s ease;
+                border: none;
+                letter-spacing: 2px;
+                box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            }
+
+            .submit-btn:hover {
+                background: #f1c40f;
+                transform: translateY(-4px);
+                box-shadow: 0 20px 40px rgba(212, 175, 55, 0.4);
+            }
+
+            .contact-item {
+                transition: all 0.4s ease;
+                padding: 10px 0;
+            }
+
+            .contact-item:hover {
+                transform: translateX(8px);
+            }
+
+            .shadow-2xl {
+                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            }
+        </style>
+    </section>
+
+    <!-- 11. Footer -->
+    <footer class="footer-premium pt-5 pb-4" style="background: #050507; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container text-center">
+            <!-- Brand Mark -->
+            <div class="mb-5" data-aos="fade-up">
+                <h2 class="text-white fw-bold tracking-widest text-center m-0"
+                    style="letter-spacing: 12px; font-size: 1.8rem;">SNAPCENTRAL</h2>
+                <div class="mx-auto mt-3" style="width: 60px; height: 1px; background: var(--accent);"></div>
+            </div>
+
+            <!-- Social Ecosystem (Dynamic) -->
+            <div class="d-flex justify-content-center gap-4 mb-5" id="social-links-footer" data-aos="fade-up"
+                data-aos-delay="100">
+                <!-- Social links will load here dynamically -->
+            </div>
+
+            <!-- Quick Navigation & Copyright -->
+            <div class="border-top border-white-05 pt-4 opacity-50" data-aos="fade-up" data-aos-delay="200">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                    <p class="mb-0 fs-7" data-cms="footer_text">© 2026 SnapCentral Studios. All rights reserved.</p>
+                    <div class="d-flex gap-4">
+                        <a href="/privacy.html" class="text-white text-decoration-none fs-7 hover-text-accent">Privacy
+                            Policy</a>
+                        <a href="/terms.html" class="text-white text-decoration-none fs-7 hover-text-accent">Terms of
+                            Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .footer-premium {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .social-circle {
+                width: 50px;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                color: rgba(255, 255, 255, 0.6);
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                text-decoration: none;
+            }
+
+            .social-circle:hover {
+                background: var(--accent);
+                color: #000;
+                transform: translateY(-8px) rotate(8deg);
+                box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+                border-color: var(--accent);
+            }
+
+            .fs-7 {
+                font-size: 0.8rem;
+            }
+
+            .tracking-widest {
+                letter-spacing: 12px;
+            }
+
+            .hover-text-accent:hover {
+                color: var(--accent) !important;
+            }
+
+            .border-white-05 {
+                border-color: rgba(255, 255, 255, 0.05) !important;
+            }
+        </style>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50 });
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').style.background = 'rgba(9, 9, 11, 0.95)';
+                document.querySelector('.navbar').style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                document.querySelector('.navbar').style.background = 'rgba(9, 9, 11, 0.6)';
+                document.querySelector('.navbar').style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

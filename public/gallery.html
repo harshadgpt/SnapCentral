@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse SnapCentral's curated portfolio — cinematic wedding, portrait, and fashion photography by our premium studio team.">
+    <title>Gallery | SnapCentral</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --accent: #d4af37;
+            --accent-glow: rgba(212, 175, 55, 0.2);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e4e4e7;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Cinematic Background & Texture */
+        .page-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                #09090b;
+        }
+
+        .page-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .navbar {
+            background: rgba(9, 9, 11, 0.7) !important;
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Fix #17: Reduced gallery header padding for mobile */
+        .gallery-header {
+            padding-top: 140px;
+            padding-bottom: 60px;
+            position: relative;
+            z-index: 5;
+        }
+
+        @media (min-width: 992px) {
+            .gallery-header {
+                padding-top: 200px;
+                padding-bottom: 100px;
+            }
+        }
+
+        .ambient-glow {
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 800px;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .display-title {
+            font-family: 'Playfair Display', serif !important;
+            font-size: clamp(2.5rem, 8vw, 6rem) !important;
+            font-weight: 700 !important;
+            color: #fff !important;
+            letter-spacing: -2px !important;
+            line-height: 1 !important;
+            margin-bottom: 2rem !important;
+        }
+
+        /* Fix #10: Gallery filter wraps on mobile */
+        .filter-nav#category-filters {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            margin-bottom: 60px !important;
+            background: rgba(255, 255, 255, 0.03) !important;
+            padding: 10px !important;
+            border-radius: 20px !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            width: fit-content !important;
+            max-width: 95% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            backdrop-filter: blur(20px) !important;
+        }
+
+        .filter-btn {
+            background: transparent !important;
+            border: none !important;
+            color: rgba(255, 255, 255, 0.4) !important;
+            padding: 10px 24px !important;
+            border-radius: 100px !important;
+            font-size: 0.75rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 2px !important;
+            text-transform: uppercase !important;
+            transition: all 0.4s ease !important;
+            cursor: pointer !important;
+            outline: none !important;
+        }
+
+        .filter-btn.active {
+            background: #fff !important;
+            color: #000 !important;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .filter-btn:hover:not(.active) {
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Portfolio Cards are handled in main.js */
+        .portfolio-art-card {
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s ease;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            background: #09090b !important;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        #modalImage {
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* Fix #11: fs-7 utility */
+        .fs-7 { font-size: 0.8rem !important; }
+
+        .social-circle {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+
+        .social-circle:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .btn-premium-sm {
+            background: var(--accent);
+            color: #000;
+            font-weight: 700;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-premium-sm:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--accent-glow);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-bg"></div>
+
+    <!-- Fix #3: Proper Bootstrap navbar with hamburger toggler -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-accent fw-bold" href="/" style="letter-spacing: 4px;">SNAPCENTRAL</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#galleryNav" aria-controls="galleryNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="galleryNav">
+                <ul class="navbar-nav me-auto ms-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/status">Check Status</a></li>
+                </ul>
+                <a class="btn btn-premium-sm px-4 mt-3 mt-lg-0" href="/booking">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="container gallery-header text-center">
+        <div class="ambient-glow"></div>
+        <div data-aos="fade-down">
+            <h6 class="text-accent text-uppercase fw-bold mb-3" style="letter-spacing: 6px;">Exhibition</h6>
+            <h1 class="display-title mb-4">Our Curated <span
+                    class="fst-italic border-bottom border-accent border-3">Works</span></h1>
+            <p class="text-white-50 mx-auto" style="max-width: 600px; letter-spacing: 1px;">A collection of high-fashion
+                productions and cinematic captures from our premier studio assignments.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mb-5">
+        <!-- Dynamic Category Filters -->
+        <div class="filter-nav" id="category-filters" data-aos="fade-up" data-aos-delay="100">
+            <button class="filter-btn active" onclick="filterGallery('All')">All Works</button>
+            <!-- Categories will be injected here -->
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="row g-4" id="portfolio-container" data-aos="fade-up" data-aos-delay="200">
+            <!-- Loaded via API -->
+        </div>
+    </main>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="portfolioModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <img id="modalImage" src="" class="img-fluid mb-4" alt="Gallery Image">
+                    <div class="text-start ps-2">
+                        <span id="modalCategory" class="text-accent text-uppercase small fw-bold tracking-widest"
+                            style="letter-spacing: 3px;">CATEGORY</span>
+                        <h2 id="modalTitle" class="text-white fw-bold mt-2"
+                            style="font-family: 'Playfair Display', serif;">Project Title</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-premium pt-5 pb-4 mt-auto"
+        style="background: #050507; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container text-center">
+            <div class="mb-5">
+                <h2 class="text-white fw-bold m-0" style="letter-spacing: 12px; font-size: 1.8rem;">SNAPCENTRAL</h2>
+                <div class="mx-auto mt-3" style="width: 60px; height: 1px; background: var(--accent);"></div>
+            </div>
+            <div class="d-flex justify-content-center gap-4 mb-5">
+                <a href="#" class="social-circle"><i class="bi bi-instagram fs-5"></i></a>
+                <a href="#" class="social-circle"><i class="bi bi-whatsapp fs-5"></i></a>
+                <a href="#" class="social-circle"><i class="bi bi-twitter fs-5"></i></a>
+            </div>
+            <div class="border-top border-white-05 pt-4 opacity-50">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                    <p class="mb-0 fs-7">© 2026 SnapCentral Studios. All rights reserved.</p>
+                    <div class="d-flex gap-4">
+                        <a href="/privacy.html" class="text-white text-decoration-none fs-7">Privacy Policy</a>
+                        <a href="/terms.html" class="text-white text-decoration-none fs-7">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .social-circle {
+                width: 50px;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                color: rgba(255, 255, 255, 0.6);
+                transition: all 0.4s ease;
+            }
+
+            .social-circle:hover {
+                background: var(--accent);
+                color: #000;
+            }
+
+            .btn-premium-sm {
+                background: var(--accent);
+                color: #000;
+                font-weight: 700;
+                border-radius: 100px;
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .btn-premium-sm:hover {
+                background: #fff;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px var(--accent-glow);
+            }
+        </style>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Gallery Filter Logic
+        function filterGallery(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.includes(category.toUpperCase()) || (category === 'All' && btn.innerText.includes('ALL'))) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Reload portfolio with filter
+            loadPortfolio(category);
+        }
+    </script>
+</body>
+
+</html>
