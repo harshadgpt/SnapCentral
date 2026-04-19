@@ -1,16 +1,25 @@
 const bcrypt = require('bcryptjs');
-const pool = require('../config/db');
 const { sendEmail } = require('../utils/email');
+const Service = require('../models/Service');
+const Pricing = require('../models/Pricing');
+const Portfolio = require('../models/Portfolio');
+const SiteContent = require('../models/SiteContent');
+const Booking = require('../models/Booking');
+const ContactMessage = require('../models/ContactMessage');
+const AdminSetting = require('../models/AdminSetting');
+const LandingSection = require('../models/LandingSection');
+const SocialLink = require('../models/SocialLink');
 
+// --- AUTH ---
 exports.login = async (req, res) => {
     try {
         const { email, password } = req.body;
-        const [rows] = await pool.query("SELECT * FROM admin_settings WHERE setting_key IN ('admin_email', 'admin_password')");
-
+        const settings = await AdminSetting.find({ setting_key: { $in: ['admin_email', 'admin_password'] } });
+        
         let dbEmail = '', dbPass = '';
-        rows.forEach(r => {
-            if (r.setting_key === 'admin_email') dbEmail = r.setting_value;
-            if (r.setting_key === 'admin_password') dbPass = r.setting_value;
+        settings.forEach(s => {
+            if (s.setting_key === 'admin_email') dbEmail = s.setting_value;
+            if (s.setting_key === 'admin_password') dbPass = s.setting_value;
         });
 
         if (email !== dbEmail) return res.status(401).json({ success: false, message: 'Invalid credentials' });
@@ -40,20 +49,24 @@ exports.checkAuth = (req, res) => {
 
 exports.getAnalytics = async (req, res) => {
     try {
-        const [totalBookings] = await pool.query('SELECT COUNT(*) as count FROM bookings');
-        const [pending] = await pool.query("SELECT COUNT(*) as count FROM bookings WHERE status='Pending'");
-        const [approved] = await pool.query("SELECT COUNT(*) as count FROM bookings WHERE status='Approved'");
-        const [rejected] = await pool.query("SELECT COUNT(*) as count FROM bookings WHERE status='Rejected'");
-
-        const [recentActivity] = await pool.query('SELECT id, name, status, created_at FROM bookings ORDER BY created_at DESC LIMIT 5');
+        const totalCount = await Booking.countDocuments();
+        const pendingCount = await Booking.countDocuments({ status: 'Pending' });
+        const approvedCount = await Booking.countDocuments({ status: 'Approved' });
+        const rejectedCount = await Booking.countDocuments({ status: 'Rejected' });
+        const recentBookings = await Booking.find({}, 'name status created_at').sort({ created_at: -1 }).limit(5);
 
         res.json({
             success: true, data: {
-                total: totalBookings[0].count,
-                pending: pending[0].count,
-                approved: approved[0].count,
-                rejected: rejected[0].count,
-                recentActivity
+                total: totalCount,
+                pending: pendingCount,
+                approved: approvedCount,
+                rejected: rejectedCount,
+                recentActivity: recentBookings.map(b => ({
+                    id: b._id,
+                    name: b.name,
+                    status: b.status,
+                    created_at: b.created_at
+                }))
             }
         });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
@@ -62,27 +75,28 @@ exports.getAnalytics = async (req, res) => {
 // --- SERVICES ---
 exports.getServices = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM services');
-        res.json({ success: true, data: rows });
+        const services = await Service.find();
+        res.json({ success: true, data: services });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.addService = async (req, res) => {
     try {
         const { title, description, icon, is_active } = req.body;
-        await pool.query('INSERT INTO services (title, description, icon, is_active) VALUES (?, ?, ?, ?)', [title, description, icon, is_active === undefined ? 1 : is_active]);
+        const newService = new Service({ title, description, icon, is_active: is_active === undefined ? true : is_active });
+        await newService.save();
         res.json({ success: true, message: 'Service added' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.updateService = async (req, res) => {
     try {
         const { title, description, icon, is_active } = req.body;
-        await pool.query('UPDATE services SET title=?, description=?, icon=?, is_active=? WHERE id=?', [title, description, icon, is_active, req.params.id]);
+        await Service.findByIdAndUpdate(req.params.id, { title, description, icon, is_active });
         res.json({ success: true, message: 'Service updated' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.deleteService = async (req, res) => {
     try {
-        await pool.query('DELETE FROM services WHERE id=?', [req.params.id]);
+        await Service.findByIdAndDelete(req.params.id);
         res.json({ success: true, message: 'Service deleted' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
@@ -90,27 +104,28 @@ exports.deleteService = async (req, res) => {
 // --- PRICING ---
 exports.getPricing = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM pricing');
-        res.json({ success: true, data: rows });
+        const pricing = await Pricing.find();
+        res.json({ success: true, data: pricing });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.addPricing = async (req, res) => {
     try {
         const { plan_name, price, features, is_active } = req.body;
-        await pool.query('INSERT INTO pricing (plan_name, price, features, is_active) VALUES (?, ?, ?, ?)', [plan_name, price, features, is_active === undefined ? 1 : is_active]);
+        const newPricing = new Pricing({ plan_name, price, features, is_active: is_active === undefined ? true : is_active });
+        await newPricing.save();
         res.json({ success: true, message: 'Pricing added' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.updatePricing = async (req, res) => {
     try {
         const { plan_name, price, features, is_active } = req.body;
-        await pool.query('UPDATE pricing SET plan_name=?, price=?, features=?, is_active=? WHERE id=?', [plan_name, price, features, is_active, req.params.id]);
+        await Pricing.findByIdAndUpdate(req.params.id, { plan_name, price, features, is_active });
         res.json({ success: true, message: 'Pricing updated' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.deletePricing = async (req, res) => {
     try {
-        await pool.query('DELETE FROM pricing WHERE id=?', [req.params.id]);
+        await Pricing.findByIdAndDelete(req.params.id);
         res.json({ success: true, message: 'Pricing deleted' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
@@ -118,8 +133,8 @@ exports.deletePricing = async (req, res) => {
 // --- PORTFOLIO ---
 exports.getPortfolio = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM portfolio');
-        res.json({ success: true, data: rows });
+        const portfolio = await Portfolio.find();
+        res.json({ success: true, data: portfolio });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.addPortfolio = async (req, res) => {
@@ -127,20 +142,21 @@ exports.addPortfolio = async (req, res) => {
         const { title, media_type, category, is_active } = req.body;
         const file_path = req.file ? '/uploads/portfolio/' + req.file.filename : null;
         if (!file_path) return res.status(400).json({ success: false, message: 'File is required' });
-        await pool.query('INSERT INTO portfolio (title, file_path, media_type, category, is_active) VALUES (?, ?, ?, ?, ?)', [title, file_path, media_type, category, is_active === undefined ? 1 : is_active]);
+        const newItem = new Portfolio({ title, file_path, media_type, category, is_active: is_active === undefined ? true : is_active });
+        await newItem.save();
         res.json({ success: true, message: 'Media added' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.updatePortfolio = async (req, res) => {
     try {
         const { title, is_active, category } = req.body;
-        await pool.query('UPDATE portfolio SET title=?, is_active=?, category=? WHERE id=?', [title, is_active, category, req.params.id]);
+        await Portfolio.findByIdAndUpdate(req.params.id, { title, is_active, category });
         res.json({ success: true, message: 'Media updated' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.deletePortfolio = async (req, res) => {
     try {
-        await pool.query('DELETE FROM portfolio WHERE id=?', [req.params.id]);
+        await Portfolio.findByIdAndDelete(req.params.id);
         res.json({ success: true, message: 'Media deleted' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
@@ -148,16 +164,19 @@ exports.deletePortfolio = async (req, res) => {
 // --- SITE CONTENT ---
 exports.getSiteContent = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM site_content');
-        res.json({ success: true, data: rows });
+        const content = await SiteContent.find();
+        res.json({ success: true, data: content });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.updateSiteContent = async (req, res) => {
     try {
-        const contentItems = req.body; // Expecting array of { content_key, content_value }
+        const contentItems = req.body; 
         for (const item of contentItems) {
-            await pool.query('INSERT INTO site_content (content_key, content_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE content_value = ?',
-                [item.content_key, item.content_value, item.content_value]);
+            await SiteContent.findOneAndUpdate(
+                { content_key: item.content_key },
+                { content_value: item.content_value },
+                { upsert: true, new: true }
+            );
         }
         res.json({ success: true, message: 'Content updated' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
@@ -166,40 +185,48 @@ exports.updateSiteContent = async (req, res) => {
 // --- BOOKINGS ---
 exports.getBookings = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT b.*, s.title as service_title FROM bookings b LEFT JOIN services s ON b.service_id = s.id ORDER BY b.created_at DESC');
-        res.json({ success: true, data: rows });
+        const bookings = await Booking.find().populate('service_id').sort({ created_at: -1 });
+        const formattedBookings = bookings.map(b => {
+            const obj = b.toObject();
+            obj.service_title = b.service_id ? b.service_id.title : 'Deleted Service';
+            return obj;
+        });
+        res.json({ success: true, data: formattedBookings });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.updateBookingStatus = async (req, res) => {
     try {
         const { status, rejection_reason } = req.body;
-        const bookingId = req.params.id;
-        await pool.query('UPDATE bookings SET status=?, rejection_reason=? WHERE id=?', [status, rejection_reason || null, bookingId]);
+        const bookingId = req.params.id; 
+        
+        const booking = await Booking.findById(bookingId).populate('service_id');
+        if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
 
-        // Fetch booking info to send email
-        const [bRows] = await pool.query('SELECT b.*, s.title as service_title FROM bookings b LEFT JOIN services s ON b.service_id = s.id WHERE b.id = ?', [bookingId]);
-        if (bRows.length > 0) {
-            const bInfo = bRows[0];
-            if (status === 'Approved') {
-                sendEmail(bInfo.email, 'Booking Approved - SnapCentral', 'booking-approved', {
-                    name: bInfo.name,
-                    booking_id: bInfo.id,
-                    service: bInfo.service_title,
-                    start_date: bInfo.start_date.toISOString().split('T')[0],
-                    end_date: bInfo.end_date.toISOString().split('T')[0],
-                    duration: bInfo.duration
-                });
-            } else if (status === 'Rejected') {
-                sendEmail(bInfo.email, 'Booking Status Update - SnapCentral', 'booking-rejected', {
-                    name: bInfo.name,
-                    booking_id: bInfo.id,
-                    service: bInfo.service_title,
-                    start_date: bInfo.start_date.toISOString().split('T')[0],
-                    end_date: bInfo.end_date.toISOString().split('T')[0],
-                    duration: bInfo.duration,
-                    reason: rejection_reason || 'No specific reason provided.'
-                });
-            }
+        booking.status = status;
+        booking.rejection_reason = rejection_reason || null;
+        await booking.save();
+
+        const serviceTitle = booking.service_id ? booking.service_id.title : 'Photography Session';
+
+        if (status === 'Approved') {
+            sendEmail(booking.email, 'Booking Approved - SnapCentral', 'booking-approved', {
+                name: booking.name,
+                booking_id: booking._id,
+                service: serviceTitle,
+                start_date: new Date(booking.start_date).toISOString().split('T')[0],
+                end_date: new Date(booking.end_date).toISOString().split('T')[0],
+                duration: booking.duration
+            });
+        } else if (status === 'Rejected') {
+            sendEmail(booking.email, 'Booking Status Update - SnapCentral', 'booking-rejected', {
+                name: booking.name,
+                booking_id: booking._id,
+                service: serviceTitle,
+                start_date: new Date(booking.start_date).toISOString().split('T')[0],
+                end_date: new Date(booking.end_date).toISOString().split('T')[0],
+                duration: booking.duration,
+                reason: rejection_reason || 'No specific reason provided.'
+            });
         }
 
         res.json({ success: true, message: 'Booking status updated' });
@@ -209,14 +236,14 @@ exports.updateBookingStatus = async (req, res) => {
 // --- CONTACT MESSAGES ---
 exports.getMessages = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM contact_messages ORDER BY created_at DESC');
-        res.json({ success: true, data: rows });
+        const messages = await ContactMessage.find().sort({ created_at: -1 });
+        res.json({ success: true, data: messages });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.updateMessageStatus = async (req, res) => {
     try {
         const { status } = req.body;
-        await pool.query('UPDATE contact_messages SET status=? WHERE id=?', [status, req.params.id]);
+        await ContactMessage.findByIdAndUpdate(req.params.id, { status });
         res.json({ success: true, message: 'Message status updated' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
@@ -224,22 +251,29 @@ exports.updateMessageStatus = async (req, res) => {
 // --- SETTINGS ---
 exports.getSettings = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT setting_key, setting_value FROM admin_settings WHERE setting_key != "admin_password"');
-        res.json({ success: true, data: rows });
+        const settings = await AdminSetting.find({ setting_key: { $ne: 'admin_password' } });
+        res.json({ success: true, data: settings });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.updateSettings = async (req, res) => {
     try {
-        const settings = req.body; // array of { setting_key, setting_value }
+        const settings = req.body; 
         for (const item of settings) {
             if (item.setting_key === 'admin_password') {
                 if (item.setting_value) {
                     const hashed = await bcrypt.hash(item.setting_value, 10);
-                    await pool.query('UPDATE admin_settings SET setting_value=? WHERE setting_key=?', [hashed, item.setting_key]);
+                    await AdminSetting.findOneAndUpdate(
+                        { setting_key: 'admin_password' },
+                        { setting_value: hashed },
+                        { upsert: true, new: true }
+                    );
                 }
             } else {
-                await pool.query('INSERT INTO admin_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = ?',
-                    [item.setting_key, item.setting_value, item.setting_value]);
+                await AdminSetting.findOneAndUpdate(
+                    { setting_key: item.setting_key },
+                    { setting_value: item.setting_value },
+                    { upsert: true, new: true }
+                );
             }
         }
         res.json({ success: true, message: 'Settings updated' });
@@ -249,40 +283,28 @@ exports.updateSettings = async (req, res) => {
 // --- LANDING SECTIONS ---
 exports.getLandingSections = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM landing_sections ORDER BY order_rank ASC');
-        res.json({ success: true, data: rows });
+        const sections = await LandingSection.find().sort({ order_rank: 1 });
+        res.json({ success: true, data: sections });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
-
 exports.addLandingSection = async (req, res) => {
     try {
         const { section_key, title, subtitle, content, image_url, button_text, button_link, order_rank, is_active } = req.body;
-        await pool.query(
-            `INSERT INTO landing_sections 
-            (section_key, title, subtitle, content, image_url, button_text, button_link, order_rank, is_active) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            [section_key, title || '', subtitle || '', content || '', image_url || '', button_text || '', button_link || '', order_rank || 0, is_active === undefined ? 1 : is_active]
-        );
+        const newSection = new LandingSection({ section_key, title, subtitle, content, image_url, button_text, button_link, order_rank, is_active });
+        await newSection.save();
         res.json({ success: true, message: 'Landing section created' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
-
 exports.updateLandingSection = async (req, res) => {
     try {
         const { section_key, title, subtitle, content, image_url, button_text, button_link, order_rank, is_active } = req.body;
-        await pool.query(
-            `UPDATE landing_sections SET 
-            section_key=?, title=?, subtitle=?, content=?, image_url=?, button_text=?, button_link=?, order_rank=?, is_active=? 
-            WHERE id=?`,
-            [section_key, title, subtitle, content, image_url, button_text, button_link, order_rank, is_active, req.params.id]
-        );
+        await LandingSection.findByIdAndUpdate(req.params.id, { section_key, title, subtitle, content, image_url, button_text, button_link, order_rank, is_active });
         res.json({ success: true, message: 'Landing section updated' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
-
 exports.deleteLandingSection = async (req, res) => {
     try {
-        await pool.query('DELETE FROM landing_sections WHERE id=?', [req.params.id]);
+        await LandingSection.findByIdAndDelete(req.params.id);
         res.json({ success: true, message: 'Landing section deleted' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
@@ -290,27 +312,28 @@ exports.deleteLandingSection = async (req, res) => {
 // --- SOCIAL LINKS ---
 exports.getSocialLinks = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM social_links ORDER BY order_rank ASC');
-        res.json({ success: true, data: rows });
+        const links = await SocialLink.find().sort({ order_rank: 1 });
+        res.json({ success: true, data: links });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.addSocialLink = async (req, res) => {
     try {
         const { platform, icon_class, url, is_active, order_rank } = req.body;
-        await pool.query('INSERT INTO social_links (platform, icon_class, url, is_active, order_rank) VALUES (?, ?, ?, ?, ?)', [platform, icon_class, url, is_active === undefined ? 1 : is_active, order_rank || 0]);
+        const newLink = new SocialLink({ platform, icon_class, url, is_active, order_rank });
+        await newLink.save();
         res.json({ success: true, message: 'Social link added' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.updateSocialLink = async (req, res) => {
     try {
         const { platform, icon_class, url, is_active, order_rank } = req.body;
-        await pool.query('UPDATE social_links SET platform=?, icon_class=?, url=?, is_active=?, order_rank=? WHERE id=?', [platform, icon_class, url, is_active, order_rank, req.params.id]);
+        await SocialLink.findByIdAndUpdate(req.params.id, { platform, icon_class, url, is_active, order_rank });
         res.json({ success: true, message: 'Social link updated' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 exports.deleteSocialLink = async (req, res) => {
     try {
-        await pool.query('DELETE FROM social_links WHERE id=?', [req.params.id]);
+        await SocialLink.findByIdAndDelete(req.params.id);
         res.json({ success: true, message: 'Social link deleted' });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };

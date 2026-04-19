@@ -1,57 +1,71 @@
-const pool = require('../config/db');
+const Service = require('../models/Service');
+const Pricing = require('../models/Pricing');
+const Portfolio = require('../models/Portfolio');
+const SiteContent = require('../models/SiteContent');
+const Booking = require('../models/Booking');
+const ContactMessage = require('../models/ContactMessage');
+const LandingSection = require('../models/LandingSection');
+const SocialLink = require('../models/SocialLink');
+const { sendEmail } = require('../utils/email');
 
-// Get generic content functions
+// --- SERVICES ---
 exports.getServices = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM services WHERE is_active = 1');
-        res.json({ success: true, data: rows });
+        const services = await Service.find({ is_active: true });
+        res.json({ success: true, data: services });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
 };
 
+// --- PRICING ---
 exports.getPricing = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM pricing WHERE is_active = 1');
-        res.json({ success: true, data: rows });
+        const pricing = await Pricing.find({ is_active: true });
+        res.json({ success: true, data: pricing });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
 };
 
+// --- PORTFOLIO ---
 exports.getPortfolio = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM portfolio WHERE is_active = 1 ORDER BY id DESC');
-        res.json({ success: true, data: rows });
+        const portfolio = await Portfolio.find({ is_active: true }).sort({ _id: -1 });
+        res.json({ success: true, data: portfolio });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
 };
 
+// --- SITE CONTENT ---
 exports.getSiteContent = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT content_key, content_value FROM site_content');
+        const result = await SiteContent.find();
         const content = {};
-        rows.forEach(r => content[r.content_key] = r.content_value);
+        result.forEach(r => content[r.content_key] = r.content_value);
         res.json({ success: true, data: content });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
 };
 
+// --- CONTACT MESSAGE ---
 exports.submitContactMessage = async (req, res) => {
     try {
         const { name, email, message } = req.body;
         if (!name || !email || !message) {
             return res.status(400).json({ success: false, message: 'All fields are required.' });
         }
-        await pool.query('INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)', [name, email, message]);
+        const newMessage = new ContactMessage({ name, email, message });
+        await newMessage.save();
         res.json({ success: true, message: 'Message sent successfully.' });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
 };
 
+// --- BOOKINGS ---
 exports.createBooking = async (req, res) => {
     try {
         const { service_id, name, email, phone, start_date, end_date, duration, details } = req.body;
@@ -62,15 +76,24 @@ exports.createBooking = async (req, res) => {
         // Generate 10-digit booking ID
         const bookingId = Math.floor(1000000000 + Math.random() * 9000000000).toString();
 
-        await pool.query(`INSERT INTO bookings 
-            (id, service_id, name, email, phone, start_date, end_date, duration, details, status) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending')`,
-            [bookingId, service_id, name, email, phone, start_date, end_date, duration, details]);
+        const newBooking = new Booking({
+            _id: bookingId,
+            service_id,
+            name,
+            email,
+            phone,
+            start_date,
+            end_date,
+            duration,
+            details,
+            status: 'Pending'
+        });
+        await newBooking.save();
 
-        const [sRows] = await pool.query('SELECT title FROM services WHERE id = ?', [service_id]);
-        const serviceName = sRows.length > 0 ? sRows[0].title : 'Photography Session';
+        // Get service name for email
+        const service = await Service.findById(service_id);
+        const serviceName = service ? service.title : 'Photography Session';
 
-        const { sendEmail } = require('../utils/email');
         sendEmail(email, 'Booking Received - SnapCentral', 'booking-received', {
             name: name,
             booking_id: bookingId,
@@ -89,34 +112,39 @@ exports.createBooking = async (req, res) => {
 exports.getBookingStatus = async (req, res) => {
     try {
         const { id } = req.params;
-        const [rows] = await pool.query(`
-            SELECT b.*, s.title as service_title 
-            FROM bookings b 
-            LEFT JOIN services s ON b.service_id = s.id 
-            WHERE b.id = ?`, [id]);
+        const booking = await Booking.findById(id).populate('service_id');
 
-        if (rows.length === 0) {
+        if (!booking) {
             return res.status(404).json({ success: false, message: 'Booking not found.' });
         }
-        res.json({ success: true, data: rows[0] });
+        
+        // Map service_id to service_title for backward compatibility with frontend
+        const bookingData = booking.toObject();
+        if (bookingData.service_id) {
+            bookingData.service_title = bookingData.service_id.title;
+        }
+
+        res.json({ success: true, data: bookingData });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
 };
 
+// --- LANDING SECTIONS ---
 exports.getLandingSections = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM landing_sections WHERE is_active = 1 ORDER BY order_rank ASC');
-        res.json({ success: true, data: rows });
+        const sections = await LandingSection.find({ is_active: true }).sort({ order_rank: 1 });
+        res.json({ success: true, data: sections });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
 };
 
+// --- SOCIAL LINKS ---
 exports.getSocialLinks = async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM social_links WHERE is_active = 1 ORDER BY order_rank ASC');
-        res.json({ success: true, data: rows });
+        const links = await SocialLink.find({ is_active: true }).sort({ order_rank: 1 });
+        res.json({ success: true, data: links });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }

@@ -1,20 +1,16 @@
-const mysql = require('mysql2/promise');
+const mongoose = require('mongoose');
 require('dotenv').config();
 
-const pool = mysql.createPool({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASS || process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    port: process.env.DB_PORT || 3306,
-    // SSL is required for most cloud MySQL providers like Aiven or TiDB
-    ssl: process.env.DB_SSL === 'true' || process.env.NODE_ENV === 'production' ? {
-        rejectUnauthorized: false
-    } : null,
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
-});
+const connectDB = async () => {
+    try {
+        const conn = await mongoose.connect(process.env.MONGODB_URI);
+        console.log(`MongoDB Connected: ${conn.connection.host}`);
+    } catch (error) {
+        console.error(`MongoDB Connection Error: ${error.message}`);
+        // Log error but don't exit to allow the app to potentially retry or handle it elsewhere
+    }
+};
 
-module.exports = pool;
-
+module.exports = {
+    connectDB
+};
